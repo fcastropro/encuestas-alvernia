@@ -1,0 +1,25 @@
+# Ejemplo Apache VirtualHost (AllowOverride o Alias) para Alvernia Encuestas.
+# El DocumentRoot DEBE apuntar únicamente a /public.
+
+<VirtualHost *:443>
+    ServerName encuestas.ejemplo.edu.ec
+    DocumentRoot /var/www/alvernia-encuestas/public
+
+    SSLEngine on
+    # SSLCertificateFile /etc/ssl/certs/encuestas.crt
+    # SSLCertificateKeyFile /etc/ssl/private/encuestas.key
+
+    <Directory /var/www/alvernia-encuestas/public>
+        AllowOverride All
+        Require all granted
+        Options -Indexes +FollowSymLinks
+    </Directory>
+
+    # Bloquear acceso directo a rutas privadas si el DocumentRoot se configurara mal.
+    <DirectoryMatch "^/var/www/alvernia-encuestas/(app|bootstrap|config|database|storage|vendor|routes|tests)">
+        Require all denied
+    </DirectoryMatch>
+
+    ErrorLog ${APACHE_LOG_DIR}/alvernia-encuestas-error.log
+    CustomLog ${APACHE_LOG_DIR}/alvernia-encuestas-access.log combined
+</VirtualHost>

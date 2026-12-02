@@ -1,0 +1,44 @@
+# Dependencias
+/vendor/
+/node_modules/
+
+# Entorno y credenciales
+.env
+.env.*
+!.env.example
+!.env.testing.example
+*.pem
+*.key
+*.crt
+auth.json
+
+# Almacenamiento privado generado
+/storage/logs/*
+/storage/cache/*
+/storage/exports/*
+/storage/qr/*
+/storage/sessions/*
+!/storage/**/.gitkeep
+!/storage/.htaccess
+
+# Archivos subidos (logotipos institucionales)
+/public/uploads/branding/*
+!/public/uploads/branding/.gitkeep
+
+# Respaldos y volcados SQL con datos reales
+*.sql.gz
+/backups/
+/database/backups/
+*.dump
+
+# Herramientas
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage/
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+*.tmp
+*.log
