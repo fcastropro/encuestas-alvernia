@@ -53,7 +53,11 @@ final class MigrationAndSeedTest extends DatabaseTestCase
             'SELECT COUNT(*) FROM questions WHERE survey_version_id = ?',
             [(int) $survey['current_version_id']]
         );
-        self::assertGreaterThanOrEqual(23, $questions);
+        self::assertSame(10, $questions);
+        self::assertTrue((bool) $db->fetchValue(
+            'SELECT 1 FROM questions WHERE survey_version_id = ? AND code = ?',
+            [(int) $survey['current_version_id'], BarSurveySeeder::MARKER_CODE]
+        ));
     }
 
     public function test_roles_and_settings_seeded(): void

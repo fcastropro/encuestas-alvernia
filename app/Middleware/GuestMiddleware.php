@@ -17,7 +17,7 @@ final class GuestMiddleware implements MiddlewareInterface
     public function handle(Request $request, callable $next, string ...$params): Response
     {
         if ($this->auth->check()) {
-            return Response::redirect('/admin/dashboard');
+            return Response::redirect('/admin/resultados');
         }
         return $next($request);
     }

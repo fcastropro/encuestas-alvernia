@@ -10,17 +10,34 @@ use Tests\DatabaseTestCase;
 
 final class SurveyPublicTest extends DatabaseTestCase
 {
-    public function test_get_active_survey_renders_form(): void
+    public function test_home_redirects_to_survey(): void
+    {
+        $response = $this->get('/');
+        $this->assertRedirect($response, '/encuesta/' . BarSurveySeeder::SLUG);
+    }
+
+    public function test_get_active_survey_renders_ten_questions_single_page(): void
     {
         $response = $this->get('/encuesta/' . BarSurveySeeder::SLUG);
         $this->assertStatus($response, 200);
         $body = $response->content();
         self::assertStringContainsString('satisfacción', mb_strtolower($body));
-        // CSRF expuesto en meta (envío vía JS) o campo oculto.
+        self::assertStringContainsString('Padres de familia', $body);
+        self::assertStringContainsString('child_consumes', $body);
+        self::assertStringContainsString('Enviar encuesta', $body);
+        self::assertStringNotContainsString('data-action="start"', $body);
         self::assertTrue(
             str_contains($body, 'csrf-token') || str_contains($body, 'name="_token"'),
             'La encuesta activa debe exponer un token CSRF'
         );
+
+        $db = $this->app()->get(Database::class);
+        $versionId = (int) $db->fetchValue(
+            'SELECT current_version_id FROM surveys WHERE slug = ?',
+            [BarSurveySeeder::SLUG]
+        );
+        $count = (int) $db->fetchValue('SELECT COUNT(*) FROM questions WHERE survey_version_id = ? AND is_active = 1', [$versionId]);
+        self::assertSame(10, $count);
     }
 
     public function test_closed_survey_is_unavailable(): void

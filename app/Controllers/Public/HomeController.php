@@ -7,20 +7,13 @@ namespace App\Controllers\Public;
 use App\Controllers\Controller;
 use App\Core\Request;
 use App\Core\Response;
-use App\Repositories\SurveyRepository;
+use Database\Seeders\BarSurveySeeder;
 
 final class HomeController extends Controller
 {
-    public function __construct(private readonly SurveyRepository $surveys)
-    {
-    }
-
     public function index(Request $request): Response
     {
-        return $this->view('surveys/home', [
-            'title' => 'Inicio',
-            'surveys' => $this->surveys->publicActive(),
-        ]);
+        return $this->redirect('/encuesta/' . BarSurveySeeder::SLUG);
     }
 
     public function privacy(Request $request): Response

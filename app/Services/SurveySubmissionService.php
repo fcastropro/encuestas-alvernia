@@ -146,16 +146,17 @@ final class SurveySubmissionService
                 $byCode[$a['code']] = $a;
             }
             $codes = (array) config('surveys.codes');
+            $consumptionCode = (string) ($codes['consumption'] ?? 'child_consumes');
             $responseId = $db->insert('survey_responses', [
                 'public_id' => $publicId,
                 'survey_id' => (int) $survey['id'],
                 'survey_version_id' => $versionId,
                 'idempotency_key' => $idempotency,
                 'academic_period_id' => $survey['academic_period_id'] !== null ? (int) $survey['academic_period_id'] : null,
-                'participant_group' => $byCode[$codes['participant_group']]['option_codes'][0] ?? null,
-                'course_id' => $byCode[$codes['course']]['course_id'] ?? null,
-                'course_section_id' => $byCode[$codes['course']]['course_section_id'] ?? null,
-                'consumption_frequency' => $byCode[$codes['frequency']]['option_codes'][0] ?? null,
+                'participant_group' => 'parent',
+                'course_id' => null,
+                'course_section_id' => null,
+                'consumption_frequency' => $byCode[$consumptionCode]['option_codes'][0] ?? null,
                 'duration_seconds' => max(0, min($elapsed, 86400)),
                 'submitted_at' => $submittedAtUtc,
             ]);

@@ -8,7 +8,7 @@ use Tests\DatabaseTestCase;
 
 final class AuthTest extends DatabaseTestCase
 {
-    public function test_login_success_redirects_to_dashboard(): void
+    public function test_login_success_redirects_to_results(): void
     {
         $this->ensureTestAdmin(mustChangePassword: false);
         $this->get('/admin/login');
@@ -20,7 +20,7 @@ final class AuthTest extends DatabaseTestCase
             'password' => self::TEST_ADMIN_PASSWORD,
         ]);
 
-        $this->assertRedirect($response, '/admin/dashboard');
+        $this->assertRedirect($response, '/admin/resultados');
     }
 
     public function test_login_failure_stays_on_login(): void
@@ -38,9 +38,9 @@ final class AuthTest extends DatabaseTestCase
         $this->assertRedirect($response, '/admin/login');
     }
 
-    public function test_protected_dashboard_redirects_guests(): void
+    public function test_protected_results_redirects_guests(): void
     {
-        $response = $this->get('/admin/dashboard');
+        $response = $this->get('/admin/resultados');
         $this->assertRedirect($response, '/admin/login');
     }
 
@@ -53,8 +53,8 @@ final class AuthTest extends DatabaseTestCase
         $this->assertRedirect($response, '/admin/login');
 
         $this->resetAuthService();
-        $dashboard = $this->get('/admin/dashboard');
-        $this->assertRedirect($dashboard, '/admin/login');
+        $results = $this->get('/admin/resultados');
+        $this->assertRedirect($results, '/admin/login');
     }
 
     public function test_must_change_password_redirects_to_change_form(): void
@@ -71,9 +71,8 @@ final class AuthTest extends DatabaseTestCase
         ]);
         $this->assertRedirect($login, '/admin/cambiar-contrasena');
 
-        // Tras login, AuthService ya tiene el usuario en memoria; dashboard debe redirigir.
-        $dashboard = $this->get('/admin/dashboard');
-        $this->assertRedirect($dashboard, '/admin/cambiar-contrasena');
+        $results = $this->get('/admin/resultados');
+        $this->assertRedirect($results, '/admin/cambiar-contrasena');
     }
 
     public function test_login_page_renders(): void

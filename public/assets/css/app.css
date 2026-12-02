@@ -50,6 +50,16 @@ body { background: var(--alv-bg); color: var(--alv-text); font-size: 1rem; }
 .welcome-facts i { color: var(--alv-primary); margin-right: .35rem; }
 
 .survey-step { animation: fadeIn .25s ease; }
+.survey-single .lead-text { font-size: 1.05rem; line-height: 1.55; color: var(--alv-text); }
+.survey-single .letter-spacing { letter-spacing: .04em; }
+.survey-single .question { padding-bottom: 1rem; border-bottom: 1px solid #e5eaf0; }
+.survey-single .question:last-of-type { border-bottom: 0; }
+.survey-hero { background: linear-gradient(180deg, #fff 0%, #f7fafc 100%); }
+@media (max-width: 576px) {
+    .likert-scale { grid-template-columns: 1fr; }
+    .likert-btn { flex-direction: row; min-height: 52px; justify-content: flex-start; gap: .75rem; padding: .65rem .9rem; text-align: left; }
+    .likert-icon { font-size: 1.6rem; }
+}
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .survey-step, .survey-card, .progress-bar { animation: none; transition: none; } }
 

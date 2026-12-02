@@ -12,7 +12,7 @@ final class LoginController extends Controller
 {
     public function home(Request $request): Response
     {
-        return $this->redirect($this->auth()->check() ? '/admin/dashboard' : '/admin/login');
+        return $this->redirect($this->auth()->check() ? '/admin/resultados' : '/admin/login');
     }
 
     public function show(Request $request): Response
@@ -41,9 +41,9 @@ final class LoginController extends Controller
             $this->flash('warning', 'Por seguridad, debes cambiar tu contraseña temporal antes de continuar.');
             return $this->redirect('/admin/cambiar-contrasena');
         }
-        $intended = (string) $this->session()->pull('_intended', '/admin/dashboard');
+        $intended = (string) $this->session()->pull('_intended', '/admin/resultados');
         if (!str_starts_with($intended, '/admin/') || str_starts_with($intended, '/admin/api/')) {
-            $intended = '/admin/dashboard';
+            $intended = '/admin/resultados';
         }
         $this->flash('success', 'Bienvenido, ' . $result['user']['name'] . '.');
         return $this->redirect($intended);

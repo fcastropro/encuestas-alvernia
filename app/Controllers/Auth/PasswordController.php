@@ -35,6 +35,6 @@ final class PasswordController extends Controller
             return $this->redirect('/admin/cambiar-contrasena');
         }
         $this->flash('success', 'Tu contraseña se actualizó correctamente.');
-        return $this->redirect('/admin/dashboard');
+        return $this->redirect('/admin/resultados');
     }
 }

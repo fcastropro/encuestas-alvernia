@@ -3,17 +3,16 @@
 declare(strict_types=1);
 
 return [
-    // Supresión de grupos pequeños: no se muestran estadísticas desagregadas de grupos con menos participantes.
-    // Valor por defecto; puede sobrescribirse en Configuración (system_settings.min_group_size), nunca por debajo de 3.
+    // Supresión de grupos pequeños (detalle avanzado). En la UI simplificada no se desagregan grupos.
     'min_group_size' => 5,
 
     'question_types' => [
         'short_text' => 'Texto corto',
-        'long_text' => 'Texto largo',
+        'long_text' => 'Texto abierto',
         'single_choice' => 'Selección única',
         'multiple_choice' => 'Selección múltiple',
         'dropdown' => 'Lista desplegable',
-        'likert' => 'Escala Likert',
+        'likert' => 'Escala de satisfacción',
         'yes_no' => 'Sí o no',
         'course_section' => 'Selección de curso y paralelo',
     ],
@@ -29,13 +28,12 @@ return [
     'likert' => [
         1 => ['label' => 'Muy insatisfecho', 'color' => '#c62828', 'icon' => 'bi-emoji-angry'],
         2 => ['label' => 'Insatisfecho', 'color' => '#ef6c00', 'icon' => 'bi-emoji-frown'],
-        3 => ['label' => 'Ni satisfecho ni insatisfecho', 'color' => '#f9a825', 'icon' => 'bi-emoji-neutral'],
+        3 => ['label' => 'Regular', 'color' => '#f9a825', 'icon' => 'bi-emoji-neutral'],
         4 => ['label' => 'Satisfecho', 'color' => '#7cb342', 'icon' => 'bi-emoji-smile'],
         5 => ['label' => 'Muy satisfecho', 'color' => '#2e7d32', 'icon' => 'bi-emoji-laughing'],
     ],
-    'likert_na_label' => 'No aplica / No puedo evaluarlo',
+    'likert_na_label' => 'No puedo evaluarlo',
 
-    // Semaforización (criterio interno, no estándar oficial). Configurable en system_settings.semaphore.
     'semaphore' => [
         ['min' => 90, 'label' => 'Excelente', 'color' => '#1b5e20', 'class' => 'excellent'],
         ['min' => 80, 'label' => 'Muy bueno', 'color' => '#43a047', 'class' => 'very-good'],
@@ -44,7 +42,6 @@ return [
         ['min' => 0, 'label' => 'Crítico', 'color' => '#c62828', 'class' => 'critical'],
     ],
 
-    // Clasificación administrativa de sugerencias.
     'suggestion_categories' => [
         'menu' => 'Menú y nuevos productos',
         'saludable' => 'Opciones saludables',
@@ -57,16 +54,21 @@ return [
         'otro' => 'Otro',
     ],
 
-    // Códigos semánticos estables usados por el servicio de métricas.
     'codes' => [
-        'participant_group' => 'participant_group',
-        'course' => 'course',
-        'frequency' => 'consumption_frequency',
-        'non_consumption' => 'non_consumption_reasons',
+        'consumption' => 'child_consumes',
         'overall' => 'overall_satisfaction',
-        'recommendation' => 'recommendation',
         'improvements' => 'improvement_areas',
-        'menu_suggestions' => 'menu_suggestions',
         'additional_suggestions' => 'additional_suggestions',
+        'likert_questions' => [
+            'food_quality',
+            'food_variety',
+            'prices_ok',
+            'healthy_options',
+            'hygiene',
+            'staff_attention',
+            'overall_satisfaction',
+        ],
     ],
+
+    'default_slug' => 'satisfaccion-bar',
 ];

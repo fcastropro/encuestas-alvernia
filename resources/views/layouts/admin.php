@@ -4,32 +4,11 @@ $this->layout('layouts/base', ['title' => $title ?? null, 'bodyClass' => 'admin-
 $user = app(\App\Services\AuthService::class)->user();
 $current = app(\App\Core\Request::class)->path();
 $menu = [
-    ['/admin/dashboard', 'bi-speedometer2', 'Dashboard', 'dashboard.view'],
-    ['/admin/encuestas', 'bi-ui-checks', 'Encuestas', 'surveys.view'],
-    ['/admin/encuestas/preguntas', 'bi-list-ol', 'Secciones y preguntas', 'surveys.view'],
-    ['/admin/cursos', 'bi-mortarboard', 'Cursos y paralelos', 'catalog.manage'],
-    ['/admin/respuestas', 'bi-inbox', 'Respuestas', 'responses.view'],
-    ['/admin/sugerencias', 'bi-chat-left-text', 'Sugerencias', 'suggestions.view'],
-    ['/admin/estadisticas', 'bi-bar-chart-line', 'Estadísticas', 'statistics.view'],
-    ['/admin/reportes', 'bi-file-earmark-arrow-down', 'Reportes', 'reports.export'],
-    ['/admin/qr', 'bi-qr-code', 'Códigos QR', 'qr.manage'],
-    ['/admin/usuarios', 'bi-people', 'Administradores', 'users.manage'],
-    ['/admin/configuracion', 'bi-gear', 'Configuración', 'settings.manage'],
-    ['/admin/auditoria', 'bi-journal-text', 'Auditoría', 'audit.view'],
+    ['/admin/resultados', 'bi-bar-chart-line', 'Resultados', 'statistics.view'],
+    ['/admin/preguntas', 'bi-list-ol', 'Preguntas', 'surveys.view'],
+    ['/admin/qr', 'bi-qr-code', 'Código QR', 'qr.manage'],
 ];
 $isActive = static function (string $href) use ($current): bool {
-    if ($href === '/admin/encuestas/preguntas') {
-        return (bool) preg_match('#^/admin/(encuestas/\d+/preguntas|secciones|preguntas)#', $current);
-    }
-    if ($href === '/admin/encuestas') {
-        return str_starts_with($current, '/admin/encuestas') && !preg_match('#/preguntas$#', $current);
-    }
-    if ($href === '/admin/cursos') {
-        return (bool) preg_match('#^/admin/(cursos|paralelos|periodos)#', $current);
-    }
-    if ($href === '/admin/usuarios') {
-        return (bool) preg_match('#^/admin/(usuarios|roles)#', $current);
-    }
     return str_starts_with($current, $href);
 };
 ?>
@@ -43,14 +22,14 @@ $isActive = static function (string $href) use ($current): bool {
             <?= $this->insert('components/brand', ['size' => 38]) ?>
             <div class="lh-sm">
                 <div class="fw-bold text-white"><?= e(setting('institution_name', 'Colegio Alvernia')) ?></div>
-                <div class="small text-white-50"><?= e(setting('system_name', 'Encuestas')) ?></div>
+                <div class="small text-white-50">Encuesta del bar</div>
             </div>
         </div>
         <nav class="sidebar-nav flex-grow-1 px-2 pb-3">
             <ul class="nav flex-column">
                 <?php foreach ($menu as [$href, $icon, $label, $perm]): if (!can($perm)) { continue; } ?>
                     <li class="nav-item">
-                        <a class="nav-link<?= $isActive($href) ? ' active' : '' ?>" href="<?= e($href === '/admin/encuestas/preguntas' ? '/admin/encuestas?vista=preguntas' : $href) ?>"<?= $isActive($href) ? ' aria-current="page"' : '' ?>>
+                        <a class="nav-link<?= $isActive($href) ? ' active' : '' ?>" href="<?= e($href) ?>"<?= $isActive($href) ? ' aria-current="page"' : '' ?>>
                             <i class="bi <?= e($icon) ?>" aria-hidden="true"></i><span><?= e($label) ?></span>
                         </a>
                     </li>
@@ -77,9 +56,8 @@ $isActive = static function (string $href) use ($current): bool {
                     <span class="d-none d-sm-inline"><?= e($user['name'] ?? '') ?></span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow">
-                    <li><span class="dropdown-item-text small text-muted"><?= e($user['username'] ?? '') ?> · <?= e($user['role_name'] ?? '') ?></span></li>
+                    <li><span class="dropdown-item-text small text-muted"><?= e($user['username'] ?? '') ?></span></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item" href="/admin/perfil"><i class="bi bi-person me-2" aria-hidden="true"></i>Mi perfil</a></li>
                     <li><a class="dropdown-item" href="/admin/cambiar-contrasena"><i class="bi bi-key me-2" aria-hidden="true"></i>Cambiar contraseña</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
@@ -92,12 +70,6 @@ $isActive = static function (string $href) use ($current): bool {
             </div>
         </header>
         <main id="main-content" class="admin-content p-3 p-md-4">
-            <?php if (!setting('privacy_notice_reviewed', false) && can('settings.manage')): ?>
-                <div class="alert alert-warning small d-flex gap-2 align-items-center" role="status">
-                    <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
-                    <span>El aviso de privacidad es un borrador pendiente de revisión institucional. <a href="/admin/configuracion#privacidad">Revisarlo en Configuración</a>.</span>
-                </div>
-            <?php endif; ?>
             <?= $this->insert('components/flash') ?>
             <?= $this->section('content') ?>
         </main>
